@@ -12,7 +12,7 @@ export default defineConfig([
     files: ["**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
     plugins: { js },
     extends: ["js/recommended"],
-        ignores: ["dist"],
+    ignores: ["dist"],
     languageOptions: { globals: globals.browser },
   },
   ...tseslint.configs.recommended.map((config) => ({
@@ -58,6 +58,6 @@ export default defineConfig([
     plugins: { css },
     language: "css/css",
     extends: ["css/recommended"],
-        ignores: ["dist"],
+    ignores: ["dist"],
   },
 ]);
