@@ -1,9 +1,7 @@
-// e2e/tests/app-flow.spec.ts
 import { test, expect } from '@playwright/test';
-import { E2E_BASE_URL } from '../config';
 
 test('task creation flow', async ({ page }) => {
-  await page.goto(E2E_BASE_URL);
+  await page.goto('/');
 
   // Try to submit empty form
   await page.click('button[type="submit"]');

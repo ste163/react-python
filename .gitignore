@@ -11,6 +11,9 @@ node_modules/
 # Generated API types
 client/src/types/api.d.ts
 
+# Client builds
+client/dist*
+
 # Playwright
 */test-results/
 */playwright-report/

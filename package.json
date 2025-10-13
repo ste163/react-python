@@ -3,16 +3,20 @@
   "scripts": {
     "dev": "concurrently \"npm:api:dev\" \"npm:client:dev\" --names \"api,client\" --prefix-colors \"blue,green\"",
     "api:dev": "cd api && cross-env ENVIRONMENT=local venv/bin/python3 -m fastapi dev main.py",
+    "api:e2e": "cd api && source venv/bin/activate && ENVIRONMENT=e2e alembic downgrade base && ENVIRONMENT=e2e alembic upgrade head && ENVIRONMENT=e2e python3 -m fastapi dev main.py --port 5001",
     "api:export-schema": "cd api && source venv/bin/activate && python scripts/export_openapi.py",
     "api:test": "cd api && cross-env ENVIRONMENT=integration venv/bin/python3 -m pytest",
     "api:lint:check": "cd api && source venv/bin/activate && ruff check .",
     "api:lint:fix": "cd api && source venv/bin/activate && ruff check . --fix",
     "api:lint:format:": "cd api && source venv/bin/activate && ruff format .",
     "client:dev": "cd client && npm run dev",
+    "client:e2e": "cd client && npm run serve:e2e",
     "client:lint:check": "cd client && npm run lint",
     "client:lint:fix": "cd client && npm run lint:fix",
     "client:typecheck": "cd client && npm run typecheck",
     "client:format:check": "cd client && npm run format:check",
+    "e2e": "cd e2e && npm run test",
+    "e2e:ui": "cd e2e && npm run test:ui",
     "prepare": "husky"
   },
   "devDependencies": {

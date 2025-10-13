@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from config.env import settings
 from config.logging_config import setup_logging
 from middleware.logging_middleware import log_request
+from routers.status import router as status_router
 from routers.tasks import router as tasks_router
 
 setup_logging()
@@ -53,5 +54,5 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
+app.include_router(status_router)
 app.include_router(tasks_router)

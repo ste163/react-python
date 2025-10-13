@@ -5,6 +5,26 @@
     "version": "1.0.0"
   },
   "paths": {
+    "/status/": {
+      "get": {
+        "tags": [
+          "status"
+        ],
+        "summary": "Get Status",
+        "description": "Health status check",
+        "operationId": "get_status_status__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
     "/tasks/": {
       "get": {
         "tags": [
