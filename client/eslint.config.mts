@@ -12,7 +12,7 @@ export default defineConfig([
     files: ["**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
     plugins: { js },
     extends: ["js/recommended"],
-    ignores: ["dist"],
+    ignores: ["t"],
     languageOptions: { globals: globals.browser },
   },
   ...tseslint.configs.recommended.map((config) => ({
@@ -30,12 +30,12 @@ export default defineConfig([
     rules: {
       "react/react-in-jsx-scope": "off",
     },
-        ignores: ["dist"],
+    ignores: ["**/dist"],
   },
   {
     files: ["**/*.{js,jsx,ts,tsx}"],
     plugins: { "react-hooks": reactHooks },
-    ignores: ["dist"],
+    ignores: ["**/dist"],
     rules: {
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "warn",
@@ -47,7 +47,7 @@ export default defineConfig([
       "**/package-lock.json",
       "**/tsconfig*.json",
       "**/src/types/openapi.json",
-      "dist"
+      "**/dist"
     ],
     plugins: { json },
     language: "json/json",
@@ -58,6 +58,6 @@ export default defineConfig([
     plugins: { css },
     language: "css/css",
     extends: ["css/recommended"],
-    ignores: ["dist"],
+    ignores: ["**/dist"],
   },
 ]);
